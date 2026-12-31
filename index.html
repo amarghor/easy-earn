@@ -79,6 +79,13 @@ button.small{width:auto;padding:9px 16px;font-size:15px;margin:0;border-radius:1
 .balcard .lbl{color:#e6d5a8;font-size:15px;font-weight:600;margin-top:4px}
 .balcard .amt{font-size:38px;font-weight:700;color:#ffd970;line-height:1.25;word-break:break-all}
 .balcard .hint{color:#a89468;font-size:13px;line-height:1.5}
+.bigbal{border-radius:24px;padding:26px 18px;text-align:center;border:2px solid #d99a16;background:linear-gradient(150deg,#4a3406,#171204 72%);margin-bottom:16px;box-shadow:0 10px 30px rgba(217,154,22,.25)}
+.bigbal .ic{font-size:44px}.bigbal .lbl{color:#ffe9a8;font-size:34px;font-weight:800;margin-top:4px;line-height:1.2}
+.bigbal .amt{font-size:56px;font-weight:800;color:#ffd970;line-height:1.2;word-break:break-all}
+.bigbal .hint{color:#d8c491;font-size:15px;line-height:1.6}
+.bigbal .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.bigbal .grid div{background:rgba(0,0,0,.35);border:1px solid #8a6a14;border-radius:16px;padding:14px 8px;color:#e6d5a8;font-size:14.5px;line-height:1.5}
+.bigbal .grid b{display:block;color:#ffd970;font-size:26px;word-break:break-all}
 .welcome{font-size:26px;font-weight:700;line-height:1.4;margin-bottom:6px}
 .welcome span{color:#ffd970}
 .bigbtn{font-size:20px;padding:18px}
@@ -264,6 +271,7 @@ nav#topnav button.hide{display:none!important}
   <section id="view-home" class="hide">
     <div class="welcome">স্বাগতম, <span id="uname"></span> 👋</div>
     <p class="muted" style="margin-bottom:16px">বিজ্ঞাপন দেখে আয় করো। আয় প্রথমে অপেক্ষমাণ থাকবে, যাচাই শেষে তোলা যাবে।</p>
+    <div class="bigbal"><div class="ic">💰</div><div class="lbl">My Balance</div><div class="amt" id="total-balance">৳0</div><div class="hint">অপেক্ষমাণ + তোলা যাবে, দুটো মিলিয়ে</div><div class="grid"><div>⏳ অপেক্ষমাণ<b id="total-pending">৳0</b></div><div>👛 তোলা যাবে<b id="total-available">৳0</b></div></div></div>
     <div class="bal">
       <div class="balcard"><div class="ic">⏳</div><div class="lbl">অপেক্ষমাণ ব্যালেন্স</div><div class="amt" id="pending">৳0</div><div class="hint">যাচাই চলছে</div></div>
       <div class="balcard main"><div class="ic">💰</div><div class="lbl">তোলা যাবে</div><div class="amt" id="available">৳0</div><div class="hint">বিকাশে তোলো</div></div>
@@ -541,6 +549,7 @@ nav#topnav button.hide{display:none!important}
   <section id="view-admin" class="hide">
     <div class="welcome">🛠 অ্যাডমিন প্যানেল</div>
     <p class="muted" style="margin-bottom:16px">দাবি যাচাই, টাকা পরিশোধ আর ব্যালেন্স ছাড়ার কাজ এখান থেকে।</p>
+    <div class="bigbal"><div class="ic">👑</div><div class="lbl">My Balance</div><div class="amt" id="owner-total">৳0</div><div class="hint">সবার অপেক্ষমাণ + তোলা যাবে মিলিয়ে মোট</div><div class="grid"><div>🏆 অপেক্ষমাণ দাবি<b id="owner-claims">৳0</b></div><div>⏳ সবার অপেক্ষমাণ<b id="owner-pending">৳0</b></div><div>👛 সবার তোলা যাবে<b id="owner-available">৳0</b></div><div>✅ মোট দেওয়া শেষ<b id="owner-paid">৳0</b></div><div>👥 মোট ব্যবহারকারী<b id="owner-users">০ জন</b></div><div>💸 তোলার অনুরোধ বাকি<b id="owner-reqs">৳0</b></div></div></div>
     <div class="card"><h2>⚙️ আয়ের নিয়ম (সেটিংস)</h2>
       <div class="row"><span>🎬 ভিডিও বিজ্ঞাপন</span><b>বেশি আয়</b></div><div class="row"><span>🖼️ ১০০টা ব্যানার</span><b>৳০.২০</b></div><div class="row"><span>📅 চেক-ইন</span><b>১০ পয়েন্ট</b></div>
       <div class="row"><span>📅 আয়ের কাজ</span><b>প্রতিটা কাজ দিনে একবারই</b></div>
@@ -725,6 +734,9 @@ function renderBalances(){
   if(!profile) return;
   $('pending').textContent = $('pending2').textContent = taka(profile.pending_balance);
   $('available').textContent = $('available2').textContent = taka(profile.available_balance);
+  if($('total-balance')) $('total-balance').textContent = taka(Number(profile.pending_balance||0)+Number(profile.available_balance||0));
+  if($('total-pending')) $('total-pending').textContent = taka(profile.pending_balance);
+  if($('total-available')) $('total-available').textContent = taka(profile.available_balance);
   renderWithdrawEligibility();
 }
 
@@ -908,6 +920,15 @@ async function loadAdmin(){
   const emailOf = uid => { const p = byId[uid]; return p ? esc(p.email) : esc(uid); };
   const sum = (arr,f) => arr.reduce((a,x)=>a+Number(f(x)||0),0);
   const paidByUser = {}; paids.forEach(x => paidByUser[x.user_id] = (paidByUser[x.user_id]||0) + Number(x.amount||0));
+
+  const ownerPending = sum(users,p=>p.pending_balance), ownerAvailable = sum(users,p=>p.available_balance);
+  if($('owner-total')) $('owner-total').textContent = taka(ownerPending+ownerAvailable);
+  if($('owner-claims')) $('owner-claims').textContent = taka(sum(claims,c=>claimAmount(c)));
+  if($('owner-pending')) $('owner-pending').textContent = taka(ownerPending);
+  if($('owner-available')) $('owner-available').textContent = taka(ownerAvailable);
+  if($('owner-paid')) $('owner-paid').textContent = taka(sum(paids,x=>x.amount));
+  if($('owner-users')) $('owner-users').textContent = bnNum(users.length) + ' জন';
+  if($('owner-reqs')) $('owner-reqs').textContent = taka(sum(reqs,x=>x.amount));
 
   $('admin-stats').innerHTML = [
     ['👥','মোট ব্যবহারকারী', bnNum(users.length) + ' জন'],
