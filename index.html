@@ -330,6 +330,24 @@ footer{max-width:720px;margin:8px auto 0;border-top:1px solid rgba(245,197,66,.1
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* ===== Human simple redesign ===== */
+#appbar{display:flex;align-items:center;gap:10px;padding:10px 0 12px}
+#back-btn{flex:0 0 auto;width:auto;margin:0;padding:12px 14px;font-size:16px;font-weight:800;border-radius:14px;background:#241a05;color:#ffd970;border:1.5px solid #8a6a14;cursor:pointer}
+#top-balance-box{flex:1;text-align:center;background:linear-gradient(135deg,#4a3406,#171204);border:2px solid #d99a16;border-radius:16px;padding:6px 8px;min-width:0}
+#top-balance-box .tl{font-size:15px;font-weight:800;color:#ffe9a8;line-height:1.2}
+#top-balance{font-size:34px;font-weight:900;color:#ffd970;line-height:1.15;word-break:break-all}
+#task-runner{display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:14px}
+#task-runner.open{display:flex}
+.runner-box{background:#141005;border:2px solid #f5c542;border-radius:22px;max-width:400px;width:100%;padding:20px 16px;text-align:center;max-height:94vh;overflow:auto}
+.runner-steps{display:flex;gap:6px;margin:12px 0}
+.runner-steps span{flex:1;background:#241a05;border:1px solid #8a6a14;color:#e6d5a8;border-radius:12px;padding:9px 4px;font-size:14px;font-weight:700}
+.runner-steps span.on{background:#f5c542;color:#1a1200}
+.progress{height:14px;background:#241a05;border:1px solid #8a6a14;border-radius:99px;overflow:hidden;margin:12px 0}
+#runner-bar{height:100%;width:0;background:linear-gradient(90deg,#d99a16,#ffd970);transition:width 1s linear}
+#runner-claim{font-size:23px;padding:19px}
+#runner-claim:disabled{opacity:.55}
+.task-btn{font-size:18px!important;padding:16px!important}
 </style>
 <script async src="https://oxycom.click/api/public/adnet/auto.js?site=348d2730-f382-4652-ab0d-f89eaca4acf1"></script></head>
 <body>
@@ -337,14 +355,14 @@ footer{max-width:720px;margin:8px auto 0;border-top:1px solid rgba(245,197,66,.1
   <div class="logo">easy <span>Earn</span><small>কাজ করো, আয় করো, এগিয়ে যাও!</small></div>
   <div class="badge">💰 বিকাশ</div>
 </div><div class="wrap"><nav id="topnav" class="hide">
-  <button type="button" data-v="home" onclick="show('home')"><span class="ic">🏠</span>ড্যাশবোর্ড</button>
+  <button type="button" data-v="home" onclick="show('home')"><span class="ic">🏠</span>হোম</button>
   <button type="button" data-v="ads" onclick="show('ads')"><span class="ic">🎬</span>বিজ্ঞাপন</button>
   <button type="button" data-v="tasks" onclick="show('tasks')"><span class="ic">🧩</span>কাজ</button>
-  <button type="button" data-v="fun" onclick="show('fun')"><span class="ic">🎲</span>টাইম পাস</button>
+  <button type="button" data-v="fun" onclick="show('fun')"><span class="ic">🎮</span>গেম</button>
   <button type="button" data-v="wallet" onclick="show('wallet')"><span class="ic">👛</span>ওয়ালেট</button>
   <button type="button" data-v="ref" onclick="show('ref')"><span class="ic">👥</span>রেফারেল</button>
   <button type="button" data-v="admin" id="nav-admin" class="hide" onclick="show('admin')"><span class="ic">🛠</span>অ্যাডমিন</button>
-</nav></div></header>
+</nav><div id="appbar" class="hide"><button id="back-btn" type="button" onclick="goBack()">← ফিরে যাও</button><div id="top-balance-box"><div class="tl">My Balance</div><div id="top-balance">৳0.00</div></div></div></div></header>
 
 <main class="wrap">
   <div class="msg" id="msg"></div>
@@ -475,7 +493,7 @@ footer{max-width:720px;margin:8px auto 0;border-top:1px solid rgba(245,197,66,.1
   <!-- ===== TASKS ===== -->
   <section id="view-tasks" class="hide">
     <div class="welcome">🧩 সব কাজ</div>
-    <p class="muted" style="margin-bottom:16px">অনেকগুলো ছোট ছোট কাজ আছে — <b>প্রতিটা কাজ দিনে একবারই</b> করা যাবে, একবার করলে ওই কাজটা আজ আর করা যাবে না। কাল আবার সব কাজ করা যাবে। অল্প অল্প করে অনেকগুলো কাজ করো। প্রতিটা কাজ শেষ হলে <b>Claim</b> বাটন আসবে, Claim চাপলেই টাকা ওয়ালেটে যোগ হয়ে সাথে সাথে My Balance-এ দেখা যাবে। <small>টাকা তোলার আগে ছোট্ট অ্যাডমিন যাচাই হবে; মালিক কোম্পানি থেকে টাকা পেয়ে ছাড়লেই তোলা যাবে।</small> <b>শীঘ্রই আসছে</b> কাজ এখনো চালু হয়নি।</p>
+    <p class="muted" style="margin-bottom:16px"><b>সহজ হিসাব:</b> ১) <b>▶ Start</b> চাপো &nbsp; ২) বিজ্ঞাপন/টাইমার শেষ করো &nbsp; ৩) <b>✅ Claim</b> চাপো — টাকা সাথে সাথে উপরে <b>My Balance</b>-এ যোগ হবে। প্রতিটা কাজ দিনে একবার।</p>
     <div class="feats">
       <div class="feat"><div class="ic">🎬</div><h3>ভিডিও বিজ্ঞাপন</h3><p>পুরো ভিডিও বিজ্ঞাপন দেখো</p><p><b>৳২.০০</b> · দিনে একবারই</p><p class="chip">⭐ বেশি আয় · ✅ চালু</p><button class="bigbtn task-btn" data-task="video" onclick="doSmallTask('video',2,'ads')">কাজটা করো</button></div>
       <div class="feat"><div class="ic">✍️</div><h3>সাইনআপ / রেজিস্ট্রেশন কাজ</h3><p>অন্য সাইটে সাইনআপ করলে</p><p><b>৳২.০০</b> · দিনে একবারই</p><p class="chip">⭐ বেশি আয় · শীঘ্রই আসছে</p><button class="ghost" disabled>শীঘ্রই আসছে</button></div>
@@ -745,7 +763,7 @@ function rememberDeviceRegistry(email, phone){ try{ const r = deviceRegistry(); 
 function renderDeviceWarning(){ const el = $('device-warning'); if(el) el.classList.toggle('hide', !deviceAccountEmail()); }
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let user = null, profile = null, signupMode = false;
-let pendingClaimTotal = 0, instantClaimTotal = 0; // কাজ/গেমের টাকা ওয়ালেটে সাথে সাথে দেখানোর জন্য
+let pendingClaimTotal = 0, instantClaimTotal = 0, unsyncedClaims = []; // কাজ/গেমের টাকা ওয়ালেটে সাথে সাথে দেখানোর জন্য
 
 const $ = id => document.getElementById(id);
 const msg = t => { $('msg').textContent = t; };
@@ -753,7 +771,21 @@ const taka = n => '৳' + Number(n || 0).toFixed(2);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const statusBn = s => ({pending:'অপেক্ষমাণ',approved:'অনুমোদিত',rejected:'বাতিল',paid:'পরিশোধিত',available:'তোলা যাবে'}[s] || s);
 const claimStatusBn = s => ({pending:'ওয়ালেটে যোগ হয়েছে ✅',approved:'ওয়ালেটে যোগ হয়েছে ✅',rejected:'বাতিল'}[s] || statusBn(s));
-const walletBalance = () => Number((profile||{}).pending_balance||0) + Number((profile||{}).available_balance||0) + pendingClaimTotal + instantClaimTotal;
+const unsyncedTotal = () => Math.round(unsyncedClaims.reduce((a,c)=>a+Number(c.amount||0),0)*100)/100;
+const walletBalance = () => Number((profile||{}).pending_balance||0) + Number((profile||{}).available_balance||0) + pendingClaimTotal + instantClaimTotal + unsyncedTotal();
+function unsyncedKey(){ return 'easyEarnUnsynced:' + ((user && (user.id || user.email)) || 'guest'); }
+function saveUnsynced(){ try{ localStorage.setItem(unsyncedKey(), JSON.stringify(unsyncedClaims)); }catch(e){} }
+function loadUnsynced(){ try{ unsyncedClaims = JSON.parse(localStorage.getItem(unsyncedKey())) || []; }catch(e){ unsyncedClaims = []; } if(!Array.isArray(unsyncedClaims)) unsyncedClaims = []; }
+async function retryUnsynced(){
+  if(!user || !unsyncedClaims.length) return;
+  const left = [];
+  for(const c of unsyncedClaims){
+    try{ const { error } = await sb.from('ad_claims').insert({ user_id:user.id, network:c.network, amount:c.amount, status:'pending' });
+      if(error) left.push(c); else pendingClaimTotal = Math.round((pendingClaimTotal + Number(c.amount||0))*100)/100;
+    }catch(e){ left.push(c); }
+  }
+  unsyncedClaims = left; saveUnsynced(); renderBalances();
+}
 function addToWalletInstant(amount){ instantClaimTotal = Math.round((instantClaimTotal + Number(amount||0))*100)/100; renderBalances(); }
 
 /* ===== সহজ Claim হিসাব: কাজ/গেম/ভিডিও শেষ -> Claim বাটন আসবে -> Claim চাপলেই টাকা My Balance/ওয়ালেটে ===== */
@@ -766,13 +798,13 @@ function loadClaimQueue(){
   claimQueue = claimQueue.filter(c => c && Number(c.amount) > 0 && c.network);
   showClaimQueue();
 }
-function queueClaim(item){
+function queueClaim(item, front){
   if(!user){ msg('আগে লগইন করো, তারপর Claim করা যাবে 😊'); return false; }
   item.amount = Math.round(Number(item.amount || 0) * 100) / 100;
   if(item.amount <= 0) return false;
   /* একই কাজের Claim দুইবার জমবে না */
   if(item.taskId && claimQueue.some(c => c.taskId === item.taskId)){ showClaimQueue(); return true; }
-  claimQueue.push(item); saveClaimQueue(); showClaimQueue();
+  if(front){ claimQueue.unshift(item); claimDoneState = false; } else claimQueue.push(item); saveClaimQueue(); showClaimQueue();
   return true;
 }
 function showClaimQueue(){
@@ -809,20 +841,23 @@ async function claimNow(){
     funStore.set('easyFunTaka', funTaka); renderFunTaka(); saveScore(true);
   }
   $('claim-balance').textContent = taka(walletBalance());
-  const { error } = await sb.from('ad_claims').insert({ user_id:user.id, network:item.network, amount:amount, status:'pending' });
+  let error = null;
+  try{
+    const res = await Promise.race([
+      sb.from('ad_claims').insert({ user_id:user.id, network:item.network, amount:amount, status:'pending' }),
+      new Promise(r => setTimeout(() => r({ error:{ message:'timeout' } }), 8000))
+    ]);
+    error = res && res.error;
+  }catch(e){ error = e; }
   claimBusy = false;
-  if(error){ /* সেভ না হলে টাকা ফেরত কেটে Claim আবার দেখাও */
-    addToWalletInstant(-amount);
-    if(item.kind === 'game' && typeof funTaka !== 'undefined'){
-      funTaka = Math.round((funTaka - amount) * 100) / 100;
-      funStore.set('easyFunTaka', funTaka); renderFunTaka(); saveScore(true);
-    }
-    msg('টাকা যোগ করা যায়নি: ' + error.message + ' — আবার Claim চাপো।');
-    showClaimQueue(); return;
+  if(error){ /* সার্ভারে সেভ না হলেও টাকা My Balance-এ যোগ হবে; পরে নিজে নিজে সিঙ্ক হবে */
+    instantClaimTotal = Math.round((instantClaimTotal - amount) * 100) / 100;
+    unsyncedClaims.push({ network:item.network, amount:amount }); saveUnsynced();
+  } else {
+    instantClaimTotal = Math.round((instantClaimTotal - amount) * 100) / 100;
+    pendingClaimTotal = Math.round((pendingClaimTotal + amount) * 100) / 100;
   }
   claimQueue.shift(); saveClaimQueue();
-  instantClaimTotal = Math.round((instantClaimTotal - amount) * 100) / 100;
-  pendingClaimTotal = Math.round((pendingClaimTotal + amount) * 100) / 100;
   renderBalances();
   if(item.taskId){ taskMark('Done', item.taskId); renderTaskButtons(); }
   loadTodayCount();
@@ -917,8 +952,13 @@ async function adminUnlocked(){
   msg('অ্যাডমিন পাসওয়ার্ড ঠিক হয়নি');
   return false;
 }
-async function show(v){
+let currentView = 'home', navReady = false;
+async function show(v, push){
   if(v === 'admin' && !(await adminUnlocked())) v = 'home';
+  if(push !== false && navReady && v !== currentView){
+    try{ history.pushState({ view:v }, '', '#' + v); }catch(e){}
+  }
+  currentView = v;
   ['home','ads','tasks','fun','wallet','ref','admin'].forEach(x => $('view-'+x).classList.toggle('hide', x !== v));
   document.querySelectorAll('#topnav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if(v === 'admin') loadAdmin();
@@ -926,6 +966,17 @@ async function show(v){
   if(v === 'ads'){ setTimeout(checkAdFill, 3500); setTimeout(tryAutoplayVideoAds, 1500); setTimeout(tryAutoplayVideoAds, 4000); }
   window.scrollTo(0,0);
 }
+function goBack(){
+  const runner = $('task-runner');
+  if(runner && runner.classList.contains('open')){ closeTaskRunner(); return; }
+  if($('claim-overlay').classList.contains('open') && !claimBusy){ $('claim-overlay').classList.remove('open'); claimDoneState = false; return; }
+  if(currentView !== 'home'){ history.back(); setTimeout(() => { if(currentView !== 'home' && !history.state) show('home', false); }, 350); }
+  else msg('তুমি হোম পেজেই আছো 😊');
+}
+window.addEventListener('popstate', e => {
+  const v = (e.state && e.state.view) || 'home';
+  if(user) show(v, false);
+});
 function checkAdFill(){
   const boxes = document.querySelectorAll('#view-ads .adbox');
   const filled = [...boxes].some(b => b.querySelector('iframe,img,video') || b.textContent.trim().length > 0);
@@ -946,11 +997,16 @@ async function loadAll(){
   profile = p;
   $('view-auth').classList.add('hide');
   $('topnav').classList.remove('hide');
+  $('appbar').classList.remove('hide');
+  loadUnsynced();
   $('nav-admin').classList.toggle('hide', user.email !== ADMIN_EMAIL);
   $('uname').textContent = (profile && profile.name) || user.email;
   $('mycode').textContent = profile ? profile.referral_code : '—';
   renderBalances(); renderTaskButtons();
-  show('home');
+  try{ history.replaceState({ view:'home' }, '', '#home'); }catch(e){}
+  navReady = true;
+  show('home', false);
+  retryUnsynced();
   loadClaimQueue(); /* আগের না-করা Claim থাকলে আবার বাটন আসবে */
   loadLists();
 }
@@ -969,6 +1025,7 @@ function renderWithdrawEligibility(){
   }
 }
 function renderBalances(){
+  if($('top-balance')) $('top-balance').textContent = taka(walletBalance());
   if(!profile) return;
   $('pending').textContent = $('pending2').textContent = taka(walletBalance());
   $('available').textContent = $('available2').textContent = taka(profile.available_balance);
@@ -984,6 +1041,7 @@ async function refreshProfile(){
 }
 
 async function loadTodayCount(){
+  try{
   const start = new Date(); start.setHours(0,0,0,0);
   const { count } = await sb.from('ad_claims').select('*', { count:'exact', head:true })
     .eq('user_id', user.id).neq('network','referral').gte('created_at', start.toISOString());
@@ -993,6 +1051,7 @@ async function loadTodayCount(){
   if($('today-count2')) $('today-count2').textContent = t;
   renderTaskButtons();
   return n;
+  }catch(e){ return 0; }
 }
 
 async function loadLists(){
@@ -1030,43 +1089,90 @@ function renderTaskButtons(){
     const id=b.dataset.task;
     if(done.has(id)){ b.disabled=true; b.textContent='আজ করা হয়েছে ✅'; }
     else { b.disabled=false;
-      if(started.has(id)){ const m=String(b.getAttribute('onclick')||'').match(/,\s*([0-9.]+)/); b.textContent='✅ Claim' + (m ? ' — ' + taka(Number(m[1])) : ''); }
-      else b.textContent='কাজটা করো';
+      const m=String(b.getAttribute('onclick')||'').match(/,\s*([0-9.]+)/);
+      if(claimQueue.some(c => c.taskId === id)) b.textContent='✅ Claim' + (m ? ' — ' + taka(Number(m[1])) : '');
+      else if(started.has(id)) b.textContent='▶ আবার Start';
+      else b.textContent='▶ Start — কাজ শুরু';
     }
   });
 }
-async function submitClaim(network, amount){
+async function submitClaim(network, amount, front){
   if(!user){ msg('আগে লগইন করো 😊'); return false; }
   const taskId = String(network).startsWith('task-') ? String(network).slice(5) : network;
   if(taskSet('Done').has(taskId)){ msg('এই কাজটা আজ করা হয়েছে ✅ কাল আবার করা যাবে।'); renderTaskButtons(); return false; }
   /* কাজ শেষ: এখন Claim বাটন আসবে, Claim চাপলেই টাকা My Balance-এ যোগ হবে */
   return queueClaim({ kind:'task', network:network, amount:(amount || REWARD), taskId:taskId,
-    label: claimLabel({ network:network }) + ' শেষ হয়েছে' });
+    label: claimLabel({ network:network }) + ' শেষ হয়েছে' }, front);
+}
+let pendingGameTask = null, runnerTask = null, runnerTimer = null;
+function openTaskRunner(id, amount, title, seconds){
+  runnerTask = { id:id, amount:amount };
+  $('runner-title').textContent = title || 'কাজ';
+  $('task-runner').classList.add('open');
+  $('runner-step3').classList.remove('on');
+  const btn = $('runner-claim'); btn.disabled = true;
+  let left = seconds;
+  const tick = () => {
+    $('runner-bar').style.width = Math.round((seconds - left) / seconds * 100) + '%';
+    if(left > 0){
+      $('runner-msg').textContent = '📺 বিজ্ঞাপনটা দেখো… আর ' + bnNum(left) + ' সেকেন্ড, তারপর Claim বাটন চালু হবে।';
+      btn.textContent = '⏳ অপেক্ষা করো… ' + bnNum(left) + ' সেকেন্ড';
+    } else {
+      clearInterval(runnerTimer);
+      $('runner-bar').style.width = '100%';
+      $('runner-step3').classList.add('on');
+      $('runner-msg').textContent = '✅ কাজ শেষ! এখন Claim চাপো, টাকা My Balance-এ যোগ হবে।';
+      btn.disabled = false;
+      btn.textContent = '✅ Claim — ' + taka(amount);
+    }
+  };
+  tick();
+  clearInterval(runnerTimer);
+  runnerTimer = setInterval(() => { left--; tick(); if(left < 0) clearInterval(runnerTimer); }, 1000);
+}
+function closeTaskRunner(){
+  clearInterval(runnerTimer);
+  $('task-runner').classList.remove('open');
+  runnerTask = null;
+}
+async function claimTaskRunner(){
+  if(!runnerTask) return;
+  const t = runnerTask;
+  closeTaskRunner();
+  const ok = await submitClaim(t.id === 'checkin' ? 'checkin' : 'task-' + t.id, t.amount, true);
+  if(ok) claimNow(); /* Claim চাপলেই টাকা যোগ, সফল পপআপে নতুন My Balance */
 }
 async function doSmallTask(id, amount, target){
   if(!user){ msg('আগে লগইন করো, তারপর কাজ করো 😊'); const a=$('authcard'); if(a) a.scrollIntoView(); return; }
   if(taskSet('Done').has(id)){ msg('এই কাজটা আজ করা হয়েছে ✅ কাল আবার করা যাবে।'); renderTaskButtons(); return; }
-  const started = taskSet('Started').has(id);
-  if(target && !started){
-    taskMark('Started', id); renderTaskButtons();
-    if(target==='share'){
-      const url=location.origin+location.pathname;
-      try{ if(navigator.share) await navigator.share({title:'easy Earn', text:'কাজ করো, আয় করো, এগিয়ে যাও!', url}); else await navigator.clipboard.writeText(url); }catch(e){}
-      await submitClaim('task-'+id, amount); return;
-    }
-    if(target==='refshare'){ copyRef(); await submitClaim('task-'+id, amount); return; }
-    if(target==='rules'){ msg('📜 নিয়ম: প্রতিটা কাজ দিনে একবারই · এক ফোনে এক অ্যাকাউন্ট · রেফারে ৳১ শুধু বন্ধু অ্যাক্টিভ থেকে উইথড্র করলে · ৭ দিন পর ও ৳৫০ হলেই বিকাশে তোলা যাবে।'); await submitClaim('task-'+id, amount); return; }
-    show(target);
-    msg('কাজটা শেষ করে আবার 🧩 কাজ পেজে এসো, ওখানে Claim বাটন পাবে 😊');
+  if(claimQueue.some(c => c.taskId === id)){ showClaimQueue(); return; }
+  taskMark('Started', id); renderTaskButtons();
+  const card = document.querySelector('.task-btn[data-task="' + id + '"]');
+  const title = card && card.closest('.feat') ? card.closest('.feat').querySelector('h3').textContent : 'কাজ';
+  if(id === 'video'){
+    show('ads');
+    msg('🎬 ভিডিওটা পুরো দেখো, শেষ হলে নিচে ✅ Claim বাটন আসবে।');
+    setTimeout(() => watchRewarded(), 400);
     return;
   }
-  if(id==='video' && !videoClaimReady){
-    show('ads'); msg('আগে পুরো ভিডিওটা দেখো, শেষ হলেই Claim বাটন আসবে 😊'); return;
+  if(target === 'fun'){
+    pendingGameTask = { id:id, amount:amount, title:title };
+    show('fun');
+    msg('🎮 গেম খেলো! জিতলেই Claim বাটন আসবে, Claim চাপলেই গেমের টাকা + কাজের ' + taka(amount) + ' My Balance-এ যোগ হবে।');
+    return;
   }
-  if(id==='bkash' && !/^01\d{9}$/.test(($('wnumber')||{}).value||'')){
-    show('wallet'); msg('আগে ওয়ালেটে সঠিক ১১ ডিজিটের বিকাশ নম্বর বসাও, তারপর কাজ পেজে এসে Claim চাপো 😊'); return;
+  if(id === 'bkash' && !/^01\d{9}$/.test(($('wnumber')||{}).value||'')){
+    show('wallet');
+    msg('আগে ওয়ালেটে সঠিক ১১ ডিজিটের বিকাশ নম্বর বসাও, তারপর ← ফিরে গিয়ে আবার Start চাপো 😊');
+    return;
   }
-  await submitClaim(id==='checkin' ? 'checkin' : 'task-'+id, amount);
+  if(target === 'share'){
+    const url = location.origin + location.pathname;
+    try{ if(navigator.share) await navigator.share({title:'easy Earn', text:'কাজ করো, আয় করো, এগিয়ে যাও!', url}); else await navigator.clipboard.writeText(url); }catch(e){}
+  }
+  if(target === 'refshare') copyRef();
+  const seconds = id === 'banner' ? 15 : id === 'checkin' ? 5 : 8;
+  openTaskRunner(id, amount, title, seconds);
 }
 
 async function dailyCheckin(){
@@ -1114,7 +1220,8 @@ async function claimVideoReward(){
   videoClaimReady = false;
   $('claim-video-btn').classList.add('hide');
   $('watch-timer').textContent = '';
-  await submitClaim('task-video', 2);
+  const ok = await submitClaim('task-video', 2, true);
+  if(ok) claimNow();
 }
 
 async function requestWithdraw(){
@@ -1268,6 +1375,10 @@ function addGameTaka(amount,why,gameId,capKey,capLimit){
  if(!user){msg('💰 গেমে জিতেছো! টাকা নিতে আগে লগইন করো 😊');return;}
  if(capKey&&!capPlay(capKey,capLimit)){msg('আজকের এই গেমের টাকার সীমা শেষ 😊 কাল আবার খেলো। মাঝখানে বিজ্ঞাপন দেখে আয় করো!');return;}
  queueClaim({kind:'game',network:'game-'+gameId,amount:amount,label:'🎮 '+why+' শেষ হয়েছে'});
+ if(pendingGameTask && !taskSet('Done').has(pendingGameTask.id)){
+   queueClaim({kind:'task',network:'task-'+pendingGameTask.id,amount:pendingGameTask.amount,taskId:pendingGameTask.id,label:'🧩 '+pendingGameTask.title+' কাজ শেষ হয়েছে'});
+   pendingGameTask = null;
+ }
  msg('🎉 গেম শেষ! Claim বাটন এসেছে, Claim চাপলেই +'+bnTaka(amount)+' My Balance-এ যোগ হবে।');
 }
 const QUIZ=[
@@ -1676,6 +1787,19 @@ sb.auth.getSession().then(({ data }) => { if(data.session) loadAll(); });
   <div class="adbox" style="min-height:250px;margin-top:10px"><div class="brava-wrap" data-provider="adexchange"><div class="brava-slot brava-rectangle"><div class="adexchange-ad" data-slot="840120606" data-format="Display" data-mode="programmatic" data-demand="unified" data-group="rectangle" data-primary-size="300x250" data-placement="in-page" data-float="0" data-close="1" data-close-hours="6" data-sizes="300x250" data-ad-width="300" data-ad-height="250"></div></div></div></div>
   <p class="muted" id="ad-overlay-msg">বিজ্ঞাপন দেখো…</p>
   <button class="bigbtn" id="ad-overlay-close" type="button" disabled>বন্ধ করো</button>
+ </div>
+</div>
+<div id="task-runner" role="dialog" aria-modal="true" aria-label="কাজ">
+ <div class="runner-box">
+  <button class="ghost" type="button" onclick="closeTaskRunner()" style="width:auto;margin:0 0 8px;padding:10px 14px">← ফিরে যাও</button>
+  <h2 id="runner-title" style="color:#ffd970;margin:4px 0">কাজ</h2>
+  <div class="runner-steps"><span class="on">১. Start ✅</span><span id="runner-step2" class="on">২. বিজ্ঞাপন দেখো</span><span id="runner-step3">৩. Claim</span></div>
+  <p class="adlabel">— 📺 বিজ্ঞাপন —</p>
+  <div class="adbox" style="min-height:250px"><div class="brava-wrap" data-provider="adexchange"><div class="brava-slot brava-rectangle"><div class="adexchange-ad" data-slot="504122950" data-format="Video" data-mode="programmatic" data-demand="unified" data-group="rectangle" data-primary-size="300x250" data-placement="in-page" data-float="0" data-close="1" data-close-hours="6" data-sizes="300x250" data-ad-width="300" data-ad-height="250"></div></div></div></div>
+  <div class="adbox" style="min-height:250px;margin-top:10px"><ins data-hz-slot="pk_live_94137ebcf2695aa4c8545781"></ins></div>
+  <p class="muted" id="runner-msg">বিজ্ঞাপন লোড হচ্ছে… টাইমার শেষ হলেই Claim বাটন চালু হবে।</p>
+  <div class="progress"><div id="runner-bar"></div></div>
+  <button class="bigbtn" id="runner-claim" type="button" disabled onclick="claimTaskRunner()">⏳ অপেক্ষা করো…</button>
  </div>
 </div>
 <div id="claim-overlay" role="dialog" aria-modal="true" aria-label="Claim">
