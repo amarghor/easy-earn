@@ -984,9 +984,9 @@ function taskStoreKey(kind){ return 'easyEarnTasks'+kind+':'+((user&&(user.id||u
 function taskSet(kind){ try{ return new Set(JSON.parse(localStorage.getItem(taskStoreKey(kind)))||[]); }catch(e){ return new Set(); } }
 function taskMark(kind,id){ try{ const set=taskSet(kind); set.add(id); localStorage.setItem(taskStoreKey(kind), JSON.stringify([...set])); }catch(e){} }
 function isAdTask(id){ return id.startsWith('video') || id.startsWith('banner'); }
-function adEndedToday(){ try{ return localStorage.getItem('easyEarnAdEnd')===taskDateKey(); }catch(e){ return false; } }
-function endAdsToday(){ try{ localStorage.setItem('easyEarnAdEnd',taskDateKey()); }catch(e){} msg('আজকের মত কাজ শেষ ✅ এড আসছে না, কাল আবার কাজ করা যাবে।'); }
-function adRendered(box){ if(!box) return false; return [...box.querySelectorAll('iframe,img,video')].some(e=>e.offsetWidth>30 && e.offsetHeight>20); }
+function adEndedToday(){ try{ return localStorage.getItem('easyEarnAdEndV2')===taskDateKey(); }catch(e){ return false; } }
+function endAdsToday(){ try{ localStorage.setItem('easyEarnAdEndV2',taskDateKey()); }catch(e){} msg('আজকের মত কাজ শেষ ✅ এড আসছে না, কাল আবার কাজ করা যাবে।'); }
+function adRendered(box){ if(!box) return false; return [...box.querySelectorAll('iframe,img,video')].some(e=>e.offsetWidth>10 && e.offsetHeight>10); }
 function renderTaskButtons(){
   const done=taskSet('Done'), started=taskSet('Started');
   document.querySelectorAll('.task-btn').forEach(b=>{
@@ -1034,7 +1034,7 @@ function openTaskRunner(id, amount, title, seconds){
   tick();
   clearInterval(runnerTimer);
   let noAdRun=0;
-  runnerTimer = setInterval(() => { if(isAdTask(id) && !adRendered($('task-runner'))){ noAdRun++; $('runner-msg').textContent='⏳ এড আসার অপেক্ষা…'; if(noAdRun>=10){ clearInterval(runnerTimer); closeTaskRunner(); endAdsToday(); } return; } if(document.hidden){ $('runner-msg').textContent='⏸️ স্ক্রিনে ফিরে আসো, বিজ্ঞাপন না দেখলে টাইমার চলবে না।'; return; } left--; tick(); if(left < 0) clearInterval(runnerTimer); }, 1000);
+  runnerTimer = setInterval(() => { if(isAdTask(id) && !adRendered($('task-runner'))){ noAdRun++; $('runner-msg').textContent='⏳ এড আসার অপেক্ষা…'; if(noAdRun>=25){ clearInterval(runnerTimer); closeTaskRunner(); endAdsToday(); } return; } if(document.hidden){ $('runner-msg').textContent='⏸️ স্ক্রিনে ফিরে আসো, বিজ্ঞাপন না দেখলে টাইমার চলবে না।'; return; } left--; tick(); if(left < 0) clearInterval(runnerTimer); }, 1000);
 }
 function closeTaskRunner(){
   clearInterval(runnerTimer);
@@ -1114,7 +1114,7 @@ function startVideoWatchTimer(){
   $('watch-timer').textContent = '📺 উপরের ভিডিও বিজ্ঞাপনটা দেখো… আর ' + bnNum(left) + ' সেকেন্ড';
   clearInterval(videoTimer);
   videoTimer = setInterval(() => {
-    if(!adRendered($('video-ad-box'))){ noAd++; $('watch-timer').textContent='⏳ এড আসার অপেক্ষা…'; if(noAd>=10){ clearInterval(videoTimer); endAdsToday(); $('watch-timer').textContent='আজকের মত কাজ শেষ ✅ এড আসছে না, কাল আবার কাজ করা যাবে।'; } return; }
+    if(!adRendered($('video-ad-box'))){ noAd++; $('watch-timer').textContent='⏳ এড আসার অপেক্ষা…'; if(noAd>=25){ clearInterval(videoTimer); endAdsToday(); $('watch-timer').textContent='আজকের মত কাজ শেষ ✅ এড আসছে না, কাল আবার কাজ করা যাবে।'; } return; }
     const r=$('video-ad-box').getBoundingClientRect();
     if(document.hidden || r.bottom < 0 || r.top > innerHeight){ $('watch-timer').textContent='⏸️ ভিডিওটা স্ক্রিনে রাখো, না হলে টাইমার চলবে না।'; return; }
     left--; tryAutoplayVideoAds();
